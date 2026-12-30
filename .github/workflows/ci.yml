@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    env:
+      UV_NO_SYNC: "1"  # keep the CPU torch below: uv run would otherwise sync the CUDA build back
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      # CPU wheels are enough for lint + tests (tests use tiny random models).
+      - run: uv sync --locked --no-install-package torch
+      - run: uv pip install "torch>=2.8" --index-url https://download.pytorch.org/whl/cpu
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test "web/*.test.js"

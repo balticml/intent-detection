@@ -1,0 +1,18 @@
+# Larger comparison point (not the browser model). Same recipe, lower learning rate.
+name: mmbert-base
+model: jhu-clsp/mmBERT-base
+train_locales: all
+eval_locales: all
+max_length: 64
+epochs: 3
+learning_rate: 3.0e-5
+batch_size: 64
+eval_batch_size: 256
+warmup_ratio: 0.06
+weight_decay: 0.01
+lr_scheduler: linear
+label_smoothing: 0.1
+dropout: 0.1
+select_best: true
+bf16: true
+seed: 42

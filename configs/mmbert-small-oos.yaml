@@ -1,0 +1,25 @@
+# The model that ships: the regularised recipe plus a 61st class for text that is not an
+# assistant command (FLORES-200 + Tatoeba sentences, see oos.py) and one typo or one swapped
+# word on 30% of training utterances. Every input is lower-cased and stripped of punctuation
+# first (common.normalise_text), in training and in the widget alike.
+name: mmbert-small-oos
+model: jhu-clsp/mmBERT-small
+train_locales: all
+eval_locales: all
+max_length: 64
+epochs: 4
+learning_rate: 5.0e-5
+batch_size: 64
+eval_batch_size: 256
+warmup_ratio: 0.06
+weight_decay: 0.05
+lr_scheduler: linear
+label_smoothing: 0.1
+dropout: 0.1
+select_best: true
+oos: true
+oos_limit_per_locale: 1500
+oos_weight: 0.3
+augment: 0.3
+bf16: true
+seed: 42

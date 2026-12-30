@@ -1,0 +1,66 @@
+[project]
+name = "intent-detection"
+version = "1.1.1"
+description = "Multilingual intent detection with a fine-tuned mmBERT-small (MASSIVE, 52 languages), benchmarked against zero-shot LLMs (Gemini Flash-Lite, a local Qwen), exported to ONNX for in-browser inference."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Mikołaj Synak", email = "mikolaj.synak@balticml.eu" }]
+dependencies = [
+    "torch>=2.8",
+    "transformers>=4.57,<5",
+    "datasets>=3.6,<4",
+    "accelerate>=1.0",
+    "scikit-learn>=1.5",
+    "numpy>=1.26,<3",
+    "pyyaml>=6",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+intent-data = "intent_detection.data:main"
+intent-oos = "intent_detection.oos:main"
+intent-train = "intent_detection.train:main"
+intent-eval = "intent_detection.evaluate:main"
+intent-baseline = "intent_detection.baseline_llm:main"
+intent-export = "intent_detection.export_onnx:main"
+intent-report = "intent_detection.report:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intent_detection"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "pre-commit>=4"]
+
+# torch always comes from the CUDA 12.8 index (required for Blackwell / RTX 50xx).
+# CPU-only machines and CI: `uv sync --no-install-package torch` then
+# `uv pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

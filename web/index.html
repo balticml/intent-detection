@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent widget — dev page</title>
+<style>
+  /* Minimal stand-in for the website's style.css (Bauhaus-minimal: flat, 2px rules, no radius). */
+  :root { --paper:#EEF2F3; --ink:#111; --sea:#1D5566; --deep:#0E2E38; --amber:#E3A22A; --white:#fff; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:48px 16px; }
+  h1 { font-weight:500; font-size:28px; margin:0 0 24px; }
+  .panel { background:var(--white); border:2px solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; }
+  .panel label { font:500 12px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .panel input { font:inherit; padding:12px; border:2px solid var(--ink); background:var(--paper); outline:none; }
+  .panel input:focus-visible { border-color:var(--sea); }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; }
+  .example { font:inherit; font-size:14px; padding:4px 10px; border:2px solid var(--sea); background:transparent; color:var(--sea); cursor:pointer; }
+  .example:hover, .example:focus-visible { background:var(--sea); color:var(--white); outline:none; }
+  .bars { display:flex; flex-direction:column; gap:10px; min-height:96px; }
+  .bar { display:grid; grid-template-columns: 200px 1fr 48px; gap:12px; align-items:center; font-family:"IBM Plex Mono", monospace; font-size:14px; }
+  .bar .scenario { color:var(--sea); }
+  .bar .track { display:block; height:12px; background:var(--paper); border:2px solid var(--ink); }
+  .bar .fill { display:block; height:100%; background:var(--sea); }
+  .bar.top .fill { background:var(--amber); }
+  .bar .v { text-align:right; }
+  .notice { margin:0; font-family:"IBM Plex Mono", monospace; font-size:13px; color:#444; min-height:1.5em; }
+  p.hint { font-size:14px; color:#444; }
+  code { font-family:"IBM Plex Mono", monospace; }
+  @media (max-width: 480px) { .bar { grid-template-columns: 1fr; gap:4px; } .bar .v { text-align:left; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Intent detection widget — dev page</h1>
+  <div class="panel" id="demo"></div>
+  <p class="hint">
+    Default: loads <code>balticml/mmbert-small-massive-intent</code> from Hugging Face.
+    Local export: serve the repo root (<code>python -m http.server 8000</code>) and open
+    <code>/web/?local=mmbert-small-massive-intent</code> to load <code>/artifacts/mmbert-small-massive-intent/</code>.
+    Add <code>&amp;device=wasm</code> to force WASM.
+  </p>
+</main>
+<script type="module">
+  import { createIntentWidget } from "./intent-widget.js";
+  const q = new URLSearchParams(location.search);
+  const local = q.get("local");
+  const widget = createIntentWidget(document.querySelector("#demo"), {
+    ...(local ? { localModelPath: "/artifacts/", modelId: local } : {}),
+    ...(q.get("device") ? { device: q.get("device") } : {}),
+  });
+  window.intentWidget = widget; // for manual poking in the console
+</script>
+</body>
+</html>

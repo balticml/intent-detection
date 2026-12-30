@@ -1,0 +1,15 @@
+# End-to-end check in a few minutes: English only, one epoch.
+name: smoke-en
+model: jhu-clsp/mmBERT-small
+train_locales: en-US
+eval_locales: en-US,pl-PL
+max_length: 64
+epochs: 1
+learning_rate: 5.0e-5
+batch_size: 32
+eval_batch_size: 256
+warmup_ratio: 0.06
+weight_decay: 0.01
+lr_scheduler: linear
+bf16: true
+seed: 42

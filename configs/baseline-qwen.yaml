@@ -1,0 +1,13 @@
+# Zero-shot LLM baseline, fully local (Ollama). Subsampled: 200 utterances per locale × 52.
+name: baseline-qwen2.5-7b
+model: qwen2.5:7b-instruct-q4_K_M
+host: http://localhost:11434
+locales: all
+split: test
+limit_per_locale: 200
+seed: 42
+temperature: 0.0
+num_ctx: 2048
+num_predict: 16
+parallel: 4
+timeout_s: 120
